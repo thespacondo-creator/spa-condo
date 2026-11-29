@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Spa Condo | Silverthorne, Colorado</title>
+<meta name="description" content="The Spa Condo in Silverthorne, Colorado. See which weeks are reserved and request your week.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <nav class="wrap nav">
+    <a href="#" class="brand">The Spa Condo</a>
+    <div class="links"><a href="#photos">Photos</a><a href="#about">About</a><a href="#calendar">Calendar</a><a href="#request" class="btn small">Request a week</a></div>
+  </nav>
+  <div class="wrap hero-text">
+    <p class="eyebrow">Silverthorne, Colorado</p>
+    <h1>The Spa Condo</h1>
+    <p class="lede">A mountain getaway in Summit County. Check which weeks are open and request yours.</p>
+    <a href="#calendar" class="btn">See open weeks</a>
+  </div>
+</header>
+
+<main>
+<section id="photos" class="wrap">
+  <h2>Photos</h2>
+  <!-- To add photos: put image files in the images/ folder and replace each placeholder div with
+       <img src="images/your-photo.jpg" alt="Short description"> -->
+  <div class="gallery">
+    <div class="ph big">Photo coming soon<br><small>Living room</small></div>
+    <div class="ph">Photo coming soon<br><small>Kitchen</small></div>
+    <div class="ph">Photo coming soon<br><small>Bedroom</small></div>
+    <div class="ph">Photo coming soon<br><small>Spa / hot tub</small></div>
+    <div class="ph">Photo coming soon<br><small>View</small></div>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <h2>About the condo</h2>
+  <p>The Spa Condo is owned by Shawna and Pat Anderson and sits in Silverthorne, close to Lake Dillon and the Summit County ski areas.</p>
+  <p class="todo">Placeholder, please confirm: bedrooms, bathrooms, how many it sleeps, amenities, check-in and check-out times, and house rules.</p>
+  <ul class="facts">
+    <li><strong>?</strong> bedrooms</li>
+    <li><strong>?</strong> bathrooms</li>
+    <li>Sleeps <strong>?</strong></li>
+    <li>Weekly stays, <strong>Saturday to Saturday</strong> <span class="tag">guess</span></li>
+  </ul>
+  <p class="muted">Payment is arranged directly with the owners after your week is confirmed. Nothing is paid on this site.</p>
+</section>
+
+<section id="calendar" class="wrap">
+  <h2>Weekly calendar</h2>
+  <div class="legend">
+    <span><i class="dot open"></i>Open</span>
+    <span><i class="dot requested"></i>Requested</span>
+    <span><i class="dot reserved"></i>Reserved</span>
+  </div>
+  <p id="cal-status" class="muted small"></p>
+  <div id="weeks" class="weeks" aria-live="polite"></div>
+</section>
+
+<section id="request" class="wrap">
+  <h2>Request a week</h2>
+  <p>Pick an open week and send a request. Your first name and the week will show on the calendar for everyone; your email stays private with the owners. We'll reach out to confirm and arrange payment.</p>
+  <form id="form">
+    <label>Week starting <select id="week" required></select></label>
+    <label>First name (shown publicly) <input id="name" maxlength="40" required></label>
+    <label>Email (private) <input id="email" type="email" required></label>
+    <label>Guests <input id="guests" type="number" min="1" max="20" value="2" required></label>
+    <label>Note (optional, shown publicly) <input id="note" maxlength="120"></label>
+    <button class="btn" type="submit">Send request</button>
+    <p id="form-msg" class="form-msg" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer class="wrap muted small">
+  <p>The Spa Condo, Silverthorne, Colorado. Owned by Shawna and Pat Anderson.</p>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
