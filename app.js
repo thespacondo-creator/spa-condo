@@ -112,12 +112,15 @@
     $("send").disabled = true; msg.textContent = "Sending…";
     try {
       // text/plain avoids a CORS preflight, which Google Apps Script doesn't answer.
-      await fetch(C.REQUESTS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) });
+      const res = await fetch(C.REQUESTS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
+      const text = (await res.text()).trim();
+      if (text !== "ok") throw new Error("Unexpected reply: " + text.slice(0, 200));
       stays.push({ a: start, b: end, name: body.name.split(/\s+/)[0], s: "req" });
       msg.textContent = `Thanks, ${body.name.split(/\s+/)[0]}! You're on the calendar as requested. We'll be in touch soon.`;
       $("form").reset(); start = end = null; updateText(); render();
     } catch (err) {
-      msg.textContent = "Something went wrong. Please try again.";
+      console.error("Booking request failed", err);
+      msg.textContent = "Sorry, your request didn't go through. Please try again, or call or text Shawna or Pat.";
     } finally { $("send").disabled = false; }
   };
 
