@@ -1,7 +1,7 @@
 // ===== The Spa Condo settings (safe to edit) =====
 window.SPA_CONDO = {
   // Web App URL from the Google Sheet script (see SETUP.md). Leave "" until it's set up.
-  REQUESTS_URL: "",
+  REQUESTS_URL: "https://script.google.com/macros/s/AKfycbyTKjKdUS8pvQCqtvEQ9O6dydyZbdhYPevvJqxjdb6J4SxGsHTa_qcpm27aWroUUWg/exec",
 
   // Stays that are already booked: [check-in, check-out, first name], dates as "YYYY-MM-DD".
   // The check-out day itself stays free for the next guest to arrive.
