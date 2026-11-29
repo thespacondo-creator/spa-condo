@@ -13,6 +13,7 @@ GitHub Pages can only show files, it can't save anything. So requests are stored
 
 ## Managing requests
 - New requests appear as rows in the **Requests** tab with Status `Requested`.
-- Change Status to `Reserved` to confirm a week. It turns grey on the calendar.
-- Change Status to `Declined` to remove a request from the calendar.
-- Email addresses stay in your sheet and are never shown on the website.
+- Change Status to `Booked` to confirm a stay. Those days turn grey on the calendar.
+- Change Status to `Declined` to take a request off the calendar.
+- The calendar shows each guest's first name and dates. Phone numbers and emails stay in your sheet only.
+- To show a stay you booked yourself, add a row with the dates, a name, and Status `Booked`.
