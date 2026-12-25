@@ -19,7 +19,19 @@
   const view = new Date(); view.setDate(1);
   const firstMonth = new Date(view);
 
+  // Give each stay one row for its whole length, so overlapping stays never swap rows.
+  function assignRows() {
+    const ends = [];
+    [...stays].sort((x, y) => x.a.localeCompare(y.a) || y.b.localeCompare(x.b)).forEach(r => {
+      let lane = ends.findIndex(end => end < r.a);
+      if (lane < 0) lane = ends.length;
+      ends[lane] = r.b;
+      r.lane = lane;
+    });
+  }
+
   function render() {
+    assignRows();
     $("month").textContent = view.toLocaleDateString("en-US", { month: "long", year: "numeric" });
     $("prev").disabled = view <= firstMonth;
     const box = $("days"); box.innerHTML = "";
@@ -40,16 +52,20 @@
       if (s === end) cell.classList.add("pick-end");
 
       let html = `<span class="num">${d}</span>`;
-      const list = staysOn(s).sort((x, y) => (x.s === "booked" ? -1 : 1) - (y.s === "booked" ? -1 : 1) || (x.a < y.a ? -1 : 1));
-      list.slice(0, 2).forEach(r => {
-        const first = s === r.a, last = addDays(s, 1) === r.b;
-        const showLabel = first || date.getDay() === 0 || d === 1;
-        const cls = ["bar", r.s, first ? "b-start" : "", last ? "b-end" : ""].join(" ");
+      const list = staysOn(s);
+      // Draw every stay in its own row, including a short piece on the check-out day.
+      const here = stays.filter(r => s >= r.a && s <= r.b);
+      const rows = here.length ? Math.max(...here.map(r => r.lane)) + 1 : 0;
+      for (let lane = 0; lane < rows; lane++) {
+        const r = here.find(x => x.lane === lane);
+        if (!r) { html += '<span class="bar spacer" aria-hidden="true">&nbsp;</span>'; continue; }
+        const first = s === r.a, out = s === r.b;
+        const showLabel = !out && (first || date.getDay() === 0 || d === 1);
+        const cls = ["bar", r.s, first ? "b-start" : "", out ? "b-out" : ""].join(" ");
         const word = r.s === "req" ? "Requested" : "Booked";
         const label = showLabel ? word : "&nbsp;";
         html += `<span class="${cls}" title="${word}: ${nice(r.a)} to ${nice(r.b)}">${label}</span>`;
-      });
-      if (list.length > 2) html += `<span class="more">+${list.length - 2} more</span>`;
+      }
       if (s === start && !end) html += `<span class="tag">Arrive</span>`;
       else if (s === end) html += `<span class="tag">Leave</span>`;
       cell.innerHTML = html;
