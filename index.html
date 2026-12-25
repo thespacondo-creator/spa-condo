@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="site">
@@ -53,16 +53,17 @@
         <label>Email<input id="email" type="email" autocomplete="email" maxlength="100" required></label>
       </div>
       <label>Anything else? <span class="opt">(optional)</span><textarea id="note" rows="2" maxlength="300"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input id="website" tabindex="-1" autocomplete="off"></label></div>
       <button type="submit" id="send">Send request</button>
       <p class="msg" id="msg" role="status"></p>
     </form>
-    <p class="small">Your first name and dates will show on the calendar so everyone can see who’s coming when. Your phone and email go only to Shawna and Pat, who will call or text to confirm. Payment is arranged directly with them.</p>
+    <p class="small">Your dates will show on the calendar as requested or booked, without your name. Your details go only to Shawna and Pat, who will call or text to confirm. Payment is arranged directly with them.</p>
   </section>
 
 </main>
 
 <footer>The Spa Condo · Silverthorne, Colorado · Shawna &amp; Pat Anderson</footer>
 <script src="config.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

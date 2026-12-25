@@ -6,11 +6,11 @@
   const parse = s => new Date(s + "T00:00");
   const nice = s => parse(s).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
   const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const today = iso(new Date());
 
   // Each stay covers the nights from check-in (a) up to, not including, check-out (b).
-  let stays = (C.BOOKED || []).map(([a, b, name]) => ({ a, b, name: name || "Booked", s: "booked" }));
+  // Guest names are never shown: the calendar is public.
+  let stays = (C.BOOKED || []).map(([a, b]) => ({ a, b, s: "booked" }));
   const staysOn = night => stays.filter(r => night >= r.a && night < r.b);
   const isBooked = night => staysOn(night).some(r => r.s === "booked");
   const rangeFree = (a, b) => { for (let n = a; n < b; n = addDays(n, 1)) if (isBooked(n)) return false; return true; };
@@ -43,16 +43,17 @@
       const list = staysOn(s).sort((x, y) => (x.s === "booked" ? -1 : 1) - (y.s === "booked" ? -1 : 1) || (x.a < y.a ? -1 : 1));
       list.slice(0, 2).forEach(r => {
         const first = s === r.a, last = addDays(s, 1) === r.b;
-        const showName = first || date.getDay() === 0 || d === 1;
+        const showLabel = first || date.getDay() === 0 || d === 1;
         const cls = ["bar", r.s, first ? "b-start" : "", last ? "b-end" : ""].join(" ");
-        const label = showName ? esc(r.name) + (r.s === "req" ? " <em>requested</em>" : "") : "&nbsp;";
-        html += `<span class="${cls}" title="${esc(r.name)}: ${nice(r.a)} to ${nice(r.b)}${r.s === "req" ? " (requested)" : ""}">${label}</span>`;
+        const word = r.s === "req" ? "Requested" : "Booked";
+        const label = showLabel ? word : "&nbsp;";
+        html += `<span class="${cls}" title="${word}: ${nice(r.a)} to ${nice(r.b)}">${label}</span>`;
       });
       if (list.length > 2) html += `<span class="more">+${list.length - 2} more</span>`;
       if (s === start && !end) html += `<span class="tag">Arrive</span>`;
       else if (s === end) html += `<span class="tag">Leave</span>`;
       cell.innerHTML = html;
-      cell.setAttribute("aria-label", `${nice(s)}${list.length ? ": " + list.map(r => r.name + (r.s === "req" ? " (requested)" : "")).join(", ") : ", open"}`);
+      cell.setAttribute("aria-label", `${nice(s)}${list.length ? ": " + list.map(r => r.s === "req" ? "requested" : "booked").join(", ") : ", open"}`);
       cell.onclick = () => pick(s);
       box.appendChild(cell);
     }
@@ -96,7 +97,7 @@
       const data = await r.json();
       for (const e of data.entries || []) {
         if (/declin|cancel/i.test(e.status)) continue;
-        stays.push({ a: String(e.checkin).slice(0, 10), b: String(e.checkout).slice(0, 10), name: e.name || "Guest",
+        stays.push({ a: String(e.checkin).slice(0, 10), b: String(e.checkout).slice(0, 10),
           s: /book|reserv|confirm/i.test(e.status) ? "booked" : "req" });
       }
       render();
@@ -108,14 +109,14 @@
     const msg = $("msg");
     if (!start || !end) { msg.textContent = "Please pick your arrival and departure days on the calendar first."; $("days").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     if (!C.REQUESTS_URL) { msg.textContent = "Online requests aren't switched on yet. Please call or text Shawna or Pat for now."; return; }
-    const body = { checkin: start, checkout: end, name: $("name").value.trim(), phone: $("phone").value.trim(), email: $("email").value.trim(), guests: $("guests").value, note: $("note").value.trim() };
+    const body = { checkin: start, checkout: end, name: $("name").value.trim(), phone: $("phone").value.trim(), email: $("email").value.trim(), guests: $("guests").value, note: $("note").value.trim(), website: $("website").value };
     $("send").disabled = true; msg.textContent = "Sending…";
     try {
       // text/plain avoids a CORS preflight, which Google Apps Script doesn't answer.
       const res = await fetch(C.REQUESTS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
       const text = (await res.text()).trim();
       if (text !== "ok") throw new Error("Unexpected reply: " + text.slice(0, 200));
-      stays.push({ a: start, b: end, name: body.name.split(/\s+/)[0], s: "req" });
+      stays.push({ a: start, b: end, s: "req" });
       msg.textContent = `Thanks, ${body.name.split(/\s+/)[0]}! You're on the calendar as requested. We'll be in touch soon.`;
       $("form").reset(); start = end = null; updateText(); render();
     } catch (err) {

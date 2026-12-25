@@ -139,3 +139,6 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:28px 16px 40px
 .spot .when{font-size:14px;color:var(--soft);margin:0}
 .favs{border-bottom:0;padding-top:36px}
 a{color:var(--accent)}
+
+/* spam trap: hidden from people */
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
